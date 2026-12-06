@@ -1,0 +1,53 @@
+{
+  "name": "pixora",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "preview": "vite --config vite.preview.ts --host 127.0.0.1",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "e2e": "node tests/browser.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.2.8",
+    "@react-three/fiber": "9.4.0",
+    "dexie": "4.2.1",
+    "lucide-react": "0.552.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.181.2",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@tailwindcss/vite": "4.1.17",
+    "@types/chrome": "0.1.30",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.181.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "@wxt-dev/module-react": "1.1.5",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "fake-indexeddb": "6.2.4",
+    "playwright": "1.57.0",
+    "prettier": "3.7.4",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "7.2.6",
+    "vitest": "4.0.15",
+    "wxt": "0.20.11"
+  }
+}
