@@ -2,7 +2,7 @@
 
 ## v1.0.0 Part One — Foundation, interface and Pixie
 
-**Status: implemented, packaged and tested in Chrome and Brave.** This is the first of five internal milestones for v1.0.0. The user has reserved the start of Part Two for a separate request. The original scope and acceptance criteria are in the [project roadmap](project_description.md).
+**Status: implemented, packaged and tested in Chrome and Brave.** This is the first of five internal milestones for v1.0.0. The original scope and acceptance criteria are in the [project roadmap](project_description.md).
 
 ### What Part One added
 
@@ -18,7 +18,7 @@
 | 1.7 · Personalization | Twenty themes with previews, editable custom presets, versioned JSON import/export and appearance reset. Accent colors, surfaces, text, borders, glow, typography, spacing and density persist across extension surfaces. |
 | 1.8 · Onboarding and accessibility | A skippable, replayable seven-step tour with an interactive image comparison and preference selection. The UI supports keyboard navigation, configurable command shortcut, accessible dialogs, scalable text, high contrast and system reduced motion. |
 
-Page summaries count elements. Collecting image URLs, identifying variants and verifying original quality belong to Part Two. Discover, Original Hunt and Compare currently show milestone previews. Gallery, Downloads, Vault and Collections are Part Three shells. Studio and GIF Studio are Part Four shells. Automations is a Part Five shell.
+Page summaries count elements. Collecting image URLs, identifying variants and verifying original quality belong to Part Two. In the Part One build, Discover, Original Hunt and Compare showed milestone previews. Gallery, Downloads, Vault and Collections are Part Three shells. Studio and GIF Studio are Part Four shells. Automations is a Part Five shell.
 
 ### What changed during testing
 
@@ -154,4 +154,82 @@ artifacts/chrome/narrow.png
 artifacts/chrome/overview.png
 artifacts/chrome/popup.png
 artifacts/chrome/sidepanel.png
+```
+
+## v1.0.0 Part Two — Universal Discovery Engine and Original Quality Recovery
+
+### Implemented
+
+| Milestone area | Delivered behavior |
+| --- | --- |
+| HTML and responsive images | Collects images, picture sources, srcsets, linked files, lazy attributes and hidden elements. The scanner traverses open shadow trees and, in deep modes, same-origin frame documents. Results retain their source page. |
+| CSS and metadata | Reads computed image properties, pseudo-elements, accessible stylesheet rules, image sets, icons, image preloads, same-origin manifests, Open Graph, JSON-LD and embedded JSON image references. |
+| Dynamic sessions | Observes changing pages in batches, follows SPA navigation, accepts late-arriving images and lets the user end collection. Continuous Session follows full navigation within the approved origin. |
+| Network observation | Combines resource timings with successful image responses on approved sites in the selected tab. Results include available MIME, size, status and frame evidence. Finishing the session removes the listener. |
+| Original quality | Groups declared, responsive, linked and supported CDN candidates. Original Hunt checks actual image dimensions and ranks decoded results. Optional original-source preference accounts for evidence, animation, transparency and metadata. Bounded same-origin reads can supply header facts and a SHA-256 fingerprint. |
+| Scan modes | Quick, Deep, Original Hunt, Live, Network, Pick, Area, Auto Scroll, Gallery, Multi-Tab, Link and Continuous Session. Auto Scroll supports pause, resume and scroll-position restoration. Link Scan uses a temporary tab. |
+| Platform adapters | Bundled host and gallery rules cover search, stock photography, social, creative, GIF, e-commerce, photography, wallpaper and design sites. Users can disable individual platform rules or use universal extraction. Signed and unrecognized URL transformations are preserved. |
+| Website overlay | An isolated floating toolbar shows image dimensions, outlines selected images, collects individual picks and checks originals. Drag selection collects an area. Escape finishes the session. An image context-menu action starts an Original Hunt. |
+| Browser workspaces | The popup and native side panel start scans. Discover shows sessions, counters and filterable image cards. The source inspector shows evidence per candidate. Compare offers side-by-side inspection, a slider and synchronized zoom. |
+| Storage and access | IndexedDB v3 adds session and asset indexes. One transaction reconciles groups and source aliases, with tab and document validation on incoming reports. Host access, tab listing and network observation are requested as needed. |
+
+The scan gallery stores references and verification evidence on this device. Remote previews depend on continued access to the source. The download queue, managed Gallery and Vault belong to Part Three.
+
+### Performance and verification
+
+The page bridge yields during long DOM walks, batches result messages and coalesces mutation records. Original Hunt publishes candidates before verification finishes. Up to four candidate checks run together, repeat URLs share their verification result and each batch commits related asset and alias changes in one database transaction.
+
+The automated checks cover type safety, linting and 50 tests across the foundation, platform rules, public CDN transformations, checked and unavailable candidates, metadata parsing, concurrent writes and database migration. Browser fixtures exercise the production scripts against local pages. A second installation supplies a loopback-only host grant for network observation, tab isolation and temporary link-tab cleanup.
+
+The final packaged build passed the installed-extension suites in Chrome and Brave on Windows. Both browsers displayed an unverified candidate while its original was held open, then displayed decoded dimensions after release. The fixture yielded ten images with twelve source variants, including one deliberately unavailable URL. The ZIP contains 35 files and is 585,536 bytes. Each file matched the unpacked build byte for byte.
+
+| Installed browser | Quick Scan | Deep Scan | First Original Hunt results | Original Hunt complete |
+| --- | ---: | ---: | ---: | ---: |
+| Chrome | 992 ms | 2,430 ms | 2,470 ms | 5,072 ms |
+| Brave | 610 ms | 1,497 ms | 2,482 ms | 5,029 ms |
+
+Each value is one local integration run, measured from the extension request until the test observed the database commit. The measurement includes browser messaging and polling. The Original Hunt fixture deliberately held one response open to verify progressive rendering. Live platform compatibility and remote image-host latency vary by site.
+
+### Files created or updated
+
+```text
+.output/pixora-1.0.0-chrome.zip
+AGENTS.md
+artifacts/brave/compare.png
+artifacts/brave/original-hunt.png
+artifacts/chrome/compare.png
+artifacts/chrome/original-hunt.png
+entrypoints/background.ts
+entrypoints/page.content.ts
+package.json
+project development process.md
+project_description.md
+README.md
+src/core/db.ts
+src/core/events.ts
+src/core/messaging.ts
+src/core/validation.ts
+src/discovery/adapters.ts
+src/discovery/contracts.ts
+src/discovery/extract.ts
+src/discovery/metadata.ts
+src/discovery/model.ts
+src/discovery/overlay.ts
+src/discovery/page.ts
+src/discovery/store.ts
+src/discovery/worker.ts
+src/ui/App.tsx
+src/ui/Compact.tsx
+src/ui/CompactScan.tsx
+src/ui/discovery.css
+src/ui/Discovery.tsx
+src/ui/routes.ts
+src/ui/ScanControls.tsx
+src/ui/Tour.tsx
+src/ui/Workspaces.tsx
+tests/browser.mjs
+tests/discovery-browser.mjs
+tests/discovery.test.ts
+tests/granted-browser.mjs
+wxt.config.ts
 ```

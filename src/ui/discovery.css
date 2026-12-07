@@ -1,0 +1,290 @@
+.discovery,
+.session-results,
+.scan-controls,
+.inspector,
+.source-compare {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.discovery .page-heading {
+  margin: 0;
+}
+.discovery-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: radial-gradient(at top right, var(--selected), var(--panel));
+  color: var(--accent);
+}
+.scan-form,
+.compare-pickers {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.5fr) auto;
+  align-items: end;
+  gap: 14px;
+}
+.scan-controls .field,
+.session-results .field,
+.compare-pickers .field {
+  min-width: 0;
+}
+.scan-controls select,
+.session-results select,
+.compare-pickers select {
+  width: 100%;
+  min-width: 0;
+}
+.scan-start {
+  min-height: 38px;
+}
+.scan-controls p {
+  font-size: 0.82rem;
+}
+.scan-access,
+.scan-actions,
+.scan-status > div,
+.scan-controls summary,
+.inspector a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.scan-controls summary {
+  cursor: pointer;
+  color: var(--muted);
+  width: fit-content;
+}
+.scan-controls details[open] summary {
+  margin-bottom: 12px;
+}
+.scan-controls details > small {
+  display: block;
+  margin-top: 12px;
+}
+.scan-error {
+  color: var(--text);
+  padding: 10px;
+  border-left: 3px solid var(--secondary);
+  background: var(--selected);
+}
+.scan-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--selected);
+  border-radius: 10px;
+}
+.scan-status svg,
+.inspector a {
+  color: var(--accent);
+}
+.scan-status strong {
+  text-transform: capitalize;
+}
+.scan-status span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.scan-status small {
+  flex-basis: 100%;
+}
+.app[data-motion='full'] .scanning > div:first-child > svg {
+  animation: scan-spin 1.8s linear infinite;
+}
+@keyframes scan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr));
+  gap: var(--spacing, 12px);
+}
+.result-card {
+  min-width: 0;
+  display: grid;
+  text-align: left;
+  justify-content: stretch;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.result-photo,
+.inspector-image,
+.variant-stage {
+  background: repeating-conic-gradient(var(--panel) 0 25%, var(--bg) 0 50%) 0 0/20px 20px;
+}
+.result-photo {
+  aspect-ratio: 1.55;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.result-photo img,
+.inspector-image img,
+.compare-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.result-photo span:not(.missing-preview) {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+}
+.result-text {
+  padding: 10px;
+  display: grid;
+  gap: 2px;
+}
+.result-text strong,
+.result-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.missing-preview {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.inspector-image {
+  height: 230px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.inspector {
+  margin-top: 16px;
+}
+.inspector p a {
+  display: inline-flex;
+}
+.recommendation,
+.evidence {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--selected);
+}
+.recommendation,
+.evidence > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.evidence {
+  display: grid;
+  gap: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.evidence span,
+.evidence a {
+  font-size: 0.77rem;
+  overflow-wrap: anywhere;
+  display: block;
+}
+.evidence a svg {
+  display: inline;
+}
+.compare-pickers {
+  grid-template-columns: 1fr 1fr;
+}
+.variant-stage {
+  height: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  position: relative;
+}
+.variant-stage > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.variant-stage.split > div {
+  position: absolute;
+  inset: 0;
+}
+.compare-frame {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.compact-app .scan-form,
+.compact-app .settings-grid {
+  grid-template-columns: 1fr;
+}
+.compact-app .scan-controls,
+.compact-app .session-results {
+  gap: 10px;
+}
+.result-grid.small {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.compact-app .scan-status {
+  padding: 7px;
+}
+.compact-app details[open] .settings-grid {
+  display: grid;
+}
+.mood-scanning .bot-visor,
+.mood-hunting .bot-visor {
+  box-shadow: 0 0 10px var(--accent);
+}
+.mood-hunting .bot-head {
+  transform: rotate(-8deg);
+}
+@media (max-width: 800px) {
+  .scan-form,
+  .compare-pickers {
+    grid-template-columns: 1fr;
+  }
+  .discovery-icon {
+    display: none;
+  }
+  .session-results {
+    min-width: 0;
+  }
+  .variant-stage {
+    height: 210px;
+  }
+}
+.evidence code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+}
+.evidence summary {
+  cursor: pointer;
+}
+.scan-controls details details {
+  margin-top: 8px;
+}
+.app[data-motion='full'] .mood-scanning .bot-head {
+  animation: pixora-look 1.2s ease-in-out infinite alternate;
+}
+@keyframes pixora-look {
+  to {
+    transform: rotate(7deg);
+  }
+}

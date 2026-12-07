@@ -48,6 +48,10 @@ export function database(name = 'pixora') {
       if (old)
         await tx.table('settings').put({ id: 'preferences', value: readPreferences(old.value) });
     });
+  db.version(3).stores({
+    assets: 'id, format, sourceId, createdAt, sessionId',
+    scanSessions: 'id, startedAt, state',
+  });
   return db;
 }
 export const db = database();

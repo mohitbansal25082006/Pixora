@@ -1,22 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Globe,
   PanelRightOpen,
   ScanLine,
   Settings2,
-  LockKeyhole,
   ShieldCheck,
-  ScanEye,
-  MousePointer2,
-  Search,
-  Download,
 } from 'lucide-react';
-import { Logo, IconButton, Empty } from './primitives';
+import { Logo, IconButton } from './primitives';
 import { Pixie } from '../graphics/Pixie';
 import type { Preferences } from '../core/preferences';
 import { installed, request, pageOrigin, type Replies, type Route } from '../core/messaging';
 import { report, emit } from '../core/events';
+const CompactScan = lazy(() => import('./CompactScan'));
 export function Compact({ panel, p }: { panel: boolean; p: Preferences }) {
   const [domain, setDomain] = useState('Current tab'),
     [summary, setSummary] = useState<Replies['page.inspect'] | null>(null),
@@ -119,41 +115,9 @@ export function Compact({ panel, p }: { panel: boolean; p: Preferences }) {
             {busy ? 'Reading page…' : 'Read page summary'}
           </button>
         </section>
-        <section className="panel">
-          <div className="section-title">
-            <h2>Scan tools</h2>
-            <small>
-              <LockKeyhole size={11} />
-              Part 2
-            </small>
-          </div>
-          <div className="compact-tools">
-            {[
-              [ScanLine, 'Quick scan'],
-              [Search, 'Deep scan'],
-              [ScanEye, 'Original Hunt'],
-              [MousePointer2, 'Pick mode'],
-            ].map(([I, label]) => {
-              const Icon = I as typeof Search;
-              return (
-                <button key={String(label)} disabled>
-                  <Icon size={15} />
-                  {String(label)}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-        {panel && (
-          <section className="panel">
-            <h2>Session gallery</h2>
-            <Empty title="No scan session">Discovered images will appear here in Part 2.</Empty>
-            <button className="w-full" disabled>
-              <Download size={14} />
-              Download selection · Part 3
-            </button>
-          </section>
-        )}
+        <Suspense fallback={<p role="status">Loading scan tools…</p>}>
+          <CompactScan panel={panel} deep={p.scanMode === 'Deep'} open={() => open('Discover')} />
+        </Suspense>
         <div className="compact-actions">
           {!panel && (
             <button

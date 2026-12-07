@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { createServer } from 'node:http';
 
 import { chromium } from 'playwright';
+import { fixture, verifyDiscovery } from './discovery-browser.mjs';
 
 const root = resolve('.output/chrome-mv3');
 const manifest = JSON.parse(await readFile(resolve(root, 'manifest.json'), 'utf8'));
@@ -13,10 +14,7 @@ const executablePath = process.env.PIXORA_BROWSER;
 const label = (process.env.PIXORA_TARGET ?? 'chromium').replace(/[^a-z0-9-]/gi, '');
 const out = resolve('artifacts', label);
 await mkdir(out, { recursive: true });
-const server = createServer((_req, res) => {
-  res.writeHead(200, { 'Content-Type': 'text/html' });
-  res.end('<!doctype html><title>Local image fixture</title><img alt="first"><img alt="second">');
-});
+const server = createServer(fixture);
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 let context;
 try {
@@ -125,6 +123,7 @@ try {
     await page.getByRole('button', { name: 'Retry 3D' }).click();
     await page.locator('.hero canvas').waitFor();
   }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: 'All workspaces' }).click();
   await page.getByRole('combobox', { name: 'Search commands' }).fill('Original Hunt');
   await page.getByRole('combobox', { name: 'Search commands' }).press('Enter');
@@ -157,10 +156,23 @@ try {
   const loads = [];
   popup.on('request', (r) => loads.push(r.url()));
   await popup.goto(origin + '/popup.html');
+  await popup.bringToFront();
   await popup.getByRole('button', { name: 'Read page summary' }).waitFor();
-  await popup.waitForFunction(
-    () => document.querySelector('.app')?.style.getPropertyValue('--accent') === '#63e9b9',
-  );
+  await popup
+    .waitForFunction(
+      () => document.querySelector('.app')?.style.getPropertyValue('--accent') === '#63e9b9',
+      undefined,
+      { polling: 100 },
+    )
+    .catch(async (e) => {
+      console.log(
+        'Theme diagnostics',
+        await page.locator('.toast-region').innerText(),
+        await popup.locator('.toast-region').innerText(),
+        await popup.locator('.app').getAttribute('style'),
+      );
+      throw e;
+    });
   assert.equal(
     loads.some((url) => url.includes('/Scene-')),
     false,
@@ -193,7 +205,7 @@ try {
   await page.getByRole('button', { name: 'Field notes (1)', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Storage & privacy', exact: true }).click();
   await page.getByRole('button', { name: 'Run check' }).click();
-  await page.getByText(/Service worker connected · Database v2 · DOM parser ready/).waitFor();
+  await page.getByText(/Service worker connected · Database v3 · DOM parser ready/).waitFor();
   assert.equal(
     await worker.evaluate(
       async () =>
@@ -236,6 +248,7 @@ try {
     assert.equal(info.value?.images, 2, JSON.stringify(info));
     assert.equal(info.value.domain, '127.0.0.1');
     console.log('Verified toolbar grant and content bridge.');
+    await verifyDiscovery({ active, popup, page, origin, out });
   } catch (e) {
     if (!/wasn't found|not found|was not found|Unknown method/i.test(e.message)) throw e;
     console.log('This browser lacks CDP toolbar actions.');

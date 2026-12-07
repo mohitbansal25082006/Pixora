@@ -12,7 +12,7 @@
 
 # **1. Project overview**
 
-**Current build · v1.0.0 Part One complete.** Pixora installs in Chrome and Brave with a toolbar popup, native side panel and dashboard. Users can read a one-time page summary, personalize the workspace with 20 themes and interact with Pixie. The detailed feature specification describes the full five-part release. Section 21 records the delivered milestone. [Part One development record](project%20development%20process.md)
+**Current build · v1.0.0 Parts One and Two implemented.** The Chrome and Brave extension includes the Spectrum workspace, Pixie and a local image discovery engine. Users can scan an approved page, select images directly, inspect source evidence and compare decoded variants. Section 21 records the milestone scope. [Development record](project%20development%20process.md)
 
 Pixora is a next-generation, highly advanced browser extension designed to revolutionize the way users discover, extract, download, process, organize and manage images from websites.
 
@@ -2560,7 +2560,7 @@ No automatic cloud synchronization is required for v1.0.0.
 
 # **21. Pixora v1.0.0 — Five-part development roadmap**
 
-Development follows five internal milestones. Part One is complete. Part Two is pending.
+Development follows five internal milestones. Parts One and Two are implemented. Part Three is the next milestone.
 
 Every part will build on the previous part, and all five must be completed before the first public v1.0.0 release.
 
@@ -2633,6 +2633,10 @@ The development record lists the implementation files and packaged outputs. The 
 # **PART 2 — Universal Discovery Engine & Original Quality Recovery**
 
 **Primary objective:** Build Pixora's core technical differentiator: discovering images and locating the highest available original-quality sources.
+
+**Delivered in this build.** All twelve modes below are available from the extension. Discover stores results per session, tab and source page. Original Hunt ranks successfully decoded candidates and exposes the evidence for each recommendation. Compare provides side-by-side views, a slider and synchronized zoom. The overlay supports direct selection and original checks. Network Scan uses optional observation and site grants. Continuous sessions follow same-origin navigation and stop at the configured duration or when the user ends collection.
+
+Platform rules and CDN resolvers are bundled with the extension. Their compatibility tests use fixtures. An inaccessible frame, an unreadable stylesheet or an image host that declines a candidate limits the evidence available on that page.
 
 ## **Part 2.1 — Universal HTML extraction**
 

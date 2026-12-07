@@ -21,6 +21,7 @@ import { useMedia } from './useMedia';
 import { routes, routeFromHash } from './routes';
 import { Logo, IconButton, vars } from './primitives';
 const Home = lazy(() => import('./Home').then((module) => ({ default: module.Home })));
+const Discovery = lazy(() => import('./Discovery'));
 import { Compact } from './Compact';
 const Settings = lazy(() => import('./settings')),
   Tour = lazy(() => import('./Tour')),
@@ -323,6 +324,8 @@ export default function App() {
                       apply={(theme) => change({ theme }, 'Applied ' + theme.name)}
                       openDirectory={() => setCommand('directory')}
                     />
+                  ) : route === 'Discover' || route === 'Original Hunt' || route === 'Compare' ? (
+                    <Discovery route={route} defaultMode={p.scanMode} />
                   ) : route === 'Settings' ? (
                     <Settings p={p} change={change} section={section} tour={() => setTour(true)} />
                   ) : (

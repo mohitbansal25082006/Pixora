@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { skins, graphics, defaults, type Preferences } from './preferences';
 import { routeNames } from './messaging';
+import { startSchema, stopSchema } from '../discovery/contracts';
 export const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
 export const paletteSchema = z
   .object({
@@ -56,6 +57,8 @@ export function readPreferences(input: unknown): Preferences {
   return result;
 }
 export const requestSchema = z.discriminatedUnion('type', [
+  startSchema,
+  stopSchema,
   z.object({ type: z.literal('workspace.open'), route: z.enum(routeNames) }).strict(),
   z.object({ type: z.literal('page.inspect') }).strict(),
   z.object({ type: z.literal('runtime.check') }).strict(),

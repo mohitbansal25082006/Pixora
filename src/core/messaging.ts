@@ -18,6 +18,8 @@ export const routeNames = [
 ] as const;
 export type Route = (typeof routeNames)[number];
 export type Replies = {
+  'scan.start': string;
+  'scan.control': null;
   'workspace.open': null;
   'page.inspect': { domain: string; images: number; title: string };
   'runtime.check': { database: number; offscreen: string };

@@ -6,11 +6,15 @@ export type Mood =
   | 'theme'
   | 'permission'
   | 'error'
-  | 'sleep';
+  | 'sleep'
+  | 'scanning'
+  | 'hunting';
 const priority: Record<Mood, number> = {
   idle: 0,
   sleep: 0,
   curious: 1,
+  scanning: 2,
+  hunting: 3,
   greeting: 2,
   playful: 3,
   theme: 4,

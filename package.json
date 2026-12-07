@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "e2e": "node tests/browser.mjs",
+    "e2e": "node tests/browser.mjs && node tests/granted-browser.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {

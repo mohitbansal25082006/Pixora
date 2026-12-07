@@ -12,7 +12,7 @@ const steps = [
   ],
   [
     'Discover image sources',
-    'Discovery will bring page images, responsive sources and linked originals into a single workspace in Part 2.',
+    'Start a scan from the toolbar or Discover. Inspect page images, responsive variants and linked originals in the session gallery.',
   ],
   [
     'See the original detail',

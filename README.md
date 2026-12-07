@@ -2,12 +2,12 @@
 
 Every pixel. Original quality.
 
-Pixora is a local-first Manifest V3 extension for Chrome and Brave. This build implements **Part One of the v1.0.0 roadmap**. It includes the application shell, browser integration, local storage, the Spectrum theme system and the interactive Pixie companion.
+Pixora is a local-first Manifest V3 extension for Chrome and Brave. This build implements **Parts One and Two of v1.0.0**. Discover collects image sources into local scan sessions. Original Hunt checks candidate dimensions and source evidence, and Compare opens related variants side by side or under a slider.
 
 ## Project handoff
 
-- [Part One development record](project%20development%20process.md) — implemented features, changes made during testing, verification results and file paths.
-- [New-chat handoff](AGENTS.md) — current capabilities, integration points, build commands and the pending Part Two milestone.
+- [Development record](project%20development%20process.md) — implemented features, changes made during testing, verification results and file paths.
+- [New-chat handoff](AGENTS.md) — current capabilities, integration points, build commands and the next milestone.
 - [Full project roadmap](project_description.md) — product requirements and acceptance criteria for all five milestones.
 
 ## Install the extension
@@ -17,7 +17,17 @@ Pixora is a local-first Manifest V3 extension for Chrome and Brave. This build i
 3. Choose **Load unpacked** and select the `.output/chrome-mv3` directory containing `manifest.json`. For a ZIP distribution, extract the ZIP and select its extracted directory.
 4. Pin Pixora from the extensions menu. Installation opens the optional workspace tour. The toolbar button opens quick access, including the side panel and dashboard.
 
-On an ordinary HTTP or HTTPS page, click the toolbar icon and select **Read page summary** to see the domain, page title and number of HTML image elements. This performs one read in the active tab and retains no page contents. The scan, download, editor and automation workspaces identify the milestone that introduces their engines.
+On an ordinary HTTP or HTTPS page, click the toolbar icon and select **Read page summary** to see the domain, page title and number of HTML image elements. This performs one read in the active tab and retains no page contents.
+
+## Discover images
+
+1. Open a webpage and click the Pixora toolbar icon. Choose **Quick Scan** and **Start scan**. Open the side panel to watch the session gallery as results arrive.
+2. Use **Deep Scan** for CSS, metadata, manifests, accessible frames and open shadow roots. **Original Hunt** checks responsive, linked and supported CDN candidates. Open a result to inspect its page, evidence, dimensions and available file details.
+3. Open **Compare** and choose a saved session to compare two variants. Switch to the overlay slider or use synchronized zoom. The recommendation uses decoded dimensions and, by default, evidence of the original source and preserved image properties.
+4. Use **Pick Mode** to select individual images or **Area Scan** to drag a selection rectangle. The image context menu also offers **Find original with Pixora**. **Live Scan**, **Gallery Scan**, **Auto Scroll Scan** and **Continuous Session** cover changing pages and galleries. Continuous sessions follow a selected tab on the same origin.
+5. In **Discover**, use **List open tabs** to choose another tab or several for **Multi-Tab Scan**. **Link Scan** opens an approved page in a temporary tab. **Network Scan** requests observation and site access, then records matching image responses for its selected tab. **Stop scan** ends collection and keeps the results on this device.
+
+Scan settings control duration, image limits, scroll steps and delay, floating actions, original-source preference and bundled adapters. Verification depends on what each page and image host makes accessible. Pixora displays unavailable candidates and keeps their source evidence. Same-origin files up to 8 MiB can also provide a SHA-256 fingerprint and format-specific header details.
 
 ## Personalize the workspace
 
@@ -47,7 +57,11 @@ For browser tests, build first and run `npx playwright install chromium`, or set
 
 For changes, branch from `main`, run `npm run check` and the relevant browser tests, then review the diff before merging. Generated builds, dependencies and local test artifacts are ignored by Git. CI runs the build and browser tests on pull requests.
 
-## Verified build
+## Part Two verification
+
+The packaged extension passed strict TypeScript, lint, 50 unit tests and installed-extension tests in Chrome and Brave. The browser suites exercised twelve scan modes, progressive Original Hunt results, a broken candidate, variant comparison, interrupted and stopped sessions, network isolation and temporary tab cleanup. The release ZIP contains 35 files that match the unpacked build byte for byte. The [development record](project%20development%20process.md) includes fixture timings and coverage limits.
+
+## Part One verification baseline
 
 The packaged Part One build passed strict TypeScript checking, ESLint, nine foundation tests and the installed-extension suite in Chrome and Brave on Windows. The browser tests use isolated profiles and software WebGL. They exercised a real toolbar grant, a two-image local fixture, native side-panel opening, context loss and recovery, cross-surface theme updates, a 290 px side panel and a 375 px dashboard.
 
@@ -64,6 +78,7 @@ These samples include initial navigation and repeated loads within each test pro
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `entrypoints/`  | WXT entry points for the popup, side panel, dashboard, options, service worker, runtime-injected page bridge and offscreen document |
 | `src/core/`     | Versioned database, transactional preferences, validated extension messages, theme files and prioritized mascot events              |
+| `src/discovery/` | Page extraction, session orchestration, observation, platform rules, image verification and persistent evidence |
 | `src/ui/`       | Shared React surfaces, responsive layout, keyboard navigation, local activity and Spectrum components                               |
 | `src/graphics/` | Lazy React Three Fiber scene, procedural character rig, lighting, floating image frames, particles and CSS fallback                 |
 | `tests/`        | Unit, migration, concurrency and installed-browser integration tests                                                                |

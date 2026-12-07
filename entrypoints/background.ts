@@ -2,6 +2,7 @@ import { defineBackground } from 'wxt/utils/define-background';
 import { requestSchema } from '../src/core/validation';
 import { pageOrigin, trustedSurface, type Request } from '../src/core/messaging';
 import { db } from '../src/core/db';
+import { controlScan, pageEvent, setupDiscovery, startScan } from '../src/discovery/worker';
 let checking: Promise<{ database: number; offscreen: string }> | undefined;
 async function check() {
   await db.open();
@@ -23,6 +24,10 @@ async function check() {
 }
 async function dispatch(message: Request) {
   switch (message.type) {
+    case 'scan.start':
+      return startScan(message);
+    case 'scan.control':
+      return controlScan(message);
     case 'workspace.open':
       await chrome.tabs.create({
         url: chrome.runtime.getURL('dashboard.html') + '#' + encodeURIComponent(message.route),
@@ -47,11 +52,18 @@ async function dispatch(message: Request) {
   }
 }
 export default defineBackground(() => {
+  setupDiscovery();
   chrome.runtime.onInstalled.addListener(({ reason }) => {
     if (reason === 'install')
       void chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') + '#welcome' });
   });
   chrome.runtime.onMessage.addListener((raw, sender, respond) => {
+    if (raw?.type === 'scan.event' && sender.id === chrome.runtime.id) {
+      void pageEvent(raw, sender).then(respond, (e) =>
+        respond({ ok: false, error: e instanceof Error ? e.message : 'Invalid page event.' }),
+      );
+      return true;
+    }
     if (raw?.type === 'offscreen.check' || !trustedSurface(sender, chrome.runtime.id)) return;
     const parsed = requestSchema.safeParse(raw);
     if (!parsed.success) {

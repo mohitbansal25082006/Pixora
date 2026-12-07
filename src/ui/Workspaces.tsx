@@ -2,7 +2,11 @@ import { ArrowUpRight, LockKeyhole, PanelLeft, Rows3, Frame, Clock3 } from 'luci
 import { routes, shellInfo, go } from './routes';
 import { ActivityList, Statistics } from './Home';
 import type { Route } from '../core/messaging';
-export function Workspaces({ route }: { route: Exclude<Route, 'Overview' | 'Settings'> }) {
+export function Workspaces({
+  route,
+}: {
+  route: Exclude<Route, 'Overview' | 'Settings' | 'Discover' | 'Original Hunt' | 'Compare'>;
+}) {
   const Icon = routes[route].icon;
   if (route === 'Statistics' || route === 'History')
     return (

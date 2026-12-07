@@ -43,22 +43,6 @@ export const go = (route: Route, section?: string) => {
   location.hash = encodeURIComponent(route) + (section ? '/' + section : '');
 };
 export const shellInfo = {
-  Discover: [
-    2,
-    'Image discovery',
-    'Find image sources on the active webpage.',
-    'Quick scan',
-    'Scan settings',
-    'Source inspector',
-  ],
-  'Original Hunt': [
-    2,
-    'Variant inspection',
-    'Trace responsive variants and inspect their source evidence.',
-    'Find variants',
-    'Source evidence',
-    'Quality comparison',
-  ],
   Gallery: [
     3,
     'Image gallery',
@@ -66,14 +50,6 @@ export const shellInfo = {
     'Select images',
     'Gallery filters',
     'Image details',
-  ],
-  Compare: [
-    2,
-    'Image comparison',
-    'Inspect image variants side by side.',
-    'Add variants',
-    'Comparison mode',
-    'Variant details',
   ],
   Downloads: [
     3,
